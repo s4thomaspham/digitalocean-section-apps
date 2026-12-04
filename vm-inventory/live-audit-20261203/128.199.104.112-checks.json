@@ -1,0 +1,41 @@
+{
+  "collected_utc": "2026-12-03T10:29:34.481867Z",
+  "hostname": "astaroar",
+  "ipv4_addresses": {
+    "code": 0,
+    "stdout": "1: lo    inet 127.0.0.1/8 scope host lo\\       valid_lft forever preferred_lft forever\n2: eth0    inet 128.199.104.112/18 brd 128.199.127.255 scope global eth0\\       valid_lft forever preferred_lft forever\n2: eth0    inet 10.15.0.22/16 brd 10.15.255.255 scope global eth0:1\\       valid_lft forever preferred_lft forever\n3: eth1    inet 10.130.125.53/16 brd 10.130.255.255 scope global eth1\\       valid_lft forever preferred_lft forever\n4: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\\       valid_lft forever preferred_lft forever\n353: br-7d49332878ed    inet 172.27.0.1/16 brd 172.27.255.255 scope global br-7d49332878ed\\       valid_lft forever preferred_lft forever\n129: br-cd8414c3fa6f    inet 172.23.0.1/16 brd 172.23.255.255 scope global br-cd8414c3fa6f\\       valid_lft forever preferred_lft forever\n242: br-4a4ac9148528    inet 172.26.0.1/16 brd 172.26.255.255 scope global br-4a4ac9148528\\       valid_lft forever preferred_lft forever\n",
+    "stderr": ""
+  },
+  "memory": {
+    "code": 0,
+    "stdout": "              total        used        free      shared  buff/cache   available\nMem:           1997        1139         292         105         564         568\nSwap:          4047        2518        1529\n",
+    "stderr": ""
+  },
+  "metadata_public_ipv4": {
+    "code": 0,
+    "stdout": "128.199.104.112",
+    "stderr": ""
+  },
+  "metadata_floating_ipv4": {
+    "code": 0,
+    "stdout": "104.248.97.241",
+    "stderr": ""
+  },
+  "local_https_head_checks": {
+    "sentry.wearesection.com": {
+      "code": 0,
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.020662",
+      "stderr": ""
+    },
+    "astaroar.ripplewerkz.co": {
+      "code": 0,
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.083226",
+      "stderr": ""
+    },
+    "astaroardev.ripplewerkz.co": {
+      "code": 0,
+      "stdout": "status=403 remote_ip=127.0.0.1 time_seconds=0.012779",
+      "stderr": ""
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "collected_utc": "2026-12-03T10:34:12.645635+00:00",
+  "installed_packages": [
+    {
+      "package": "mysql-server",
+      "version": "5.7.33-0ubuntu0.16.04.1",
+      "status": "installed"
+    },
+    {
+      "package": "mysql-server-5.7",
+      "version": "5.7.33-0ubuntu0.16.04.1",
+      "status": "installed"
+    },
+    {
+      "package": "mysql-server-core-5.7",
+      "version": "5.7.33-0ubuntu0.16.04.1",
+      "status": "installed"
+    },
+    {
+      "package": "nginx",
+      "version": "1.10.3-0ubuntu0.16.04.5",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-common",
+      "version": "1.10.3-0ubuntu0.16.04.5",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-core",
+      "version": "1.10.3-0ubuntu0.16.04.5",
+      "status": "installed"
+    },
+    {
+      "package": "php-fpm",
+      "version": "2:8.0+82+ubuntu16.04.1+deb.sury.org+1",
+      "status": "installed"
+    },
+    {
+      "package": "php7.0-fpm",
+      "version": "7.0.33-50+ubuntu16.04.1+deb.sury.org+1",
+      "status": "installed"
+    },
+    {
+      "package": "php7.1-fpm",
+      "version": "7.1.33-37+ubuntu16.04.1+deb.sury.org+1",
+      "status": "installed"
+    },
+    {
+      "package": "php7.4-fpm",
+      "version": "7.4.18-2+ubuntu16.04.1+deb.sury.org+1",
+      "status": "installed"
+    },
+    {
+      "package": "php8.0-fpm",
+      "version": "8.0.5-2+ubuntu16.04.1+deb.sury.org+1",
+      "status": "installed"
+    },
+    {
+      "package": "redis-server",
+      "version": "2:3.0.6-1ubuntu0.4",
+      "status": "installed"
+    }
+  ],
+  "stderr": "dpkg-query: no packages found matching cloudpanel*\n"
+}

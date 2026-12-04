@@ -1,0 +1,349 @@
+{
+  "collected_utc": "2026-12-03T10:27:41.598139Z",
+  "hostname": "vpn-ubuntu2204-1vcpu-1gb-sgp1-01",
+  "scope": "Read-only runtime and selected routing metadata. No environment values, passwords, private keys or application data exported.",
+  "os": {
+    "code": 0,
+    "stdout": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+    "stderr": ""
+  },
+  "disk": {
+    "code": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        25G   18G  6.6G  73% /\n/dev/vda15      105M  6.1M   99M   6% /boot/efi\n",
+    "stderr": ""
+  },
+  "uptime": {
+    "code": 0,
+    "stdout": " 10:27:41 up 13:26,  0 users,  load average: 0.02, 0.12, 0.13\n",
+    "stderr": ""
+  },
+  "containers": [
+    {
+      "ID": "1bfc01df5e8b",
+      "Names": "hawser",
+      "Image": "ghcr.io/finsys/hawser:latest",
+      "Status": "Up 13 hours (healthy)",
+      "Ports": "0.0.0.0:2376->2376/tcp, [::]:2376->2376/tcp"
+    },
+    {
+      "ID": "5e2c6cc017b4",
+      "Names": "firezone-firezone-1",
+      "Image": "firezone/firezone:0.7.36",
+      "Status": "Up 13 hours",
+      "Ports": "0.0.0.0:51820->51820/udp, [::]:51820->51820/udp"
+    },
+    {
+      "ID": "da054ad7e524",
+      "Names": "firezone-caddy-1",
+      "Image": "caddy:2",
+      "Status": "Up 13 hours",
+      "Ports": "443/udp, 2019/tcp, 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp"
+    },
+    {
+      "ID": "82d97d145ae6",
+      "Names": "portainer_agent",
+      "Image": "portainer/agent:2.33.2",
+      "Status": "Up 13 hours",
+      "Ports": "0.0.0.0:9001->9001/tcp, [::]:9001->9001/tcp"
+    },
+    {
+      "ID": "f608600f93c5",
+      "Names": "firezone-postgres-1",
+      "Image": "postgres:15",
+      "Status": "Up 13 hours",
+      "Ports": "5432/tcp"
+    },
+    {
+      "ID": "7be6cdf8e1de",
+      "Names": "node-exporter",
+      "Image": "prom/node-exporter:latest",
+      "Status": "Up 13 hours",
+      "Ports": "0.0.0.0:9100->9100/tcp, [::]:9100->9100/tcp"
+    }
+  ],
+  "docker_ps_error": null,
+  "container_metadata": [
+    {
+      "name": "hawser",
+      "image": "ghcr.io/finsys/hawser:latest",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.317331453Z",
+        "FinishedAt": "2026-12-02T21:01:33.693283441Z",
+        "ExitCode": 0
+      },
+      "compose_project": "dockhand",
+      "compose_service": "hawser",
+      "compose_working_dir": "/home/docker/dockhand",
+      "networks": {
+        "dockhand_default": {
+          "IPAddress": "172.19.0.2",
+          "Aliases": [
+            "hawser",
+            "hawser"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "5fe8ed308f53c7b74a57ef7ca6aa4515f4e8e281de9e9e15a29a4b000d1a8faf",
+          "source": "/var/lib/docker/volumes/5fe8ed308f53c7b74a57ef7ca6aa4515f4e8e281de9e9e15a29a4b000d1a8faf/_data",
+          "destination": "/data/stacks"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/home/docker",
+          "destination": "/home/docker"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/run/docker.sock",
+          "destination": "/var/run/docker.sock"
+        }
+      ]
+    },
+    {
+      "name": "firezone-firezone-1",
+      "image": "firezone/firezone:0.7.36",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.319990025Z",
+        "FinishedAt": "2026-12-02T21:01:33.688784938Z",
+        "ExitCode": 0
+      },
+      "compose_project": "firezone",
+      "compose_service": "firezone",
+      "compose_working_dir": "/data/compose/29",
+      "networks": {
+        "firezone_firezone-network": {
+          "IPAddress": "172.25.0.100",
+          "Aliases": []
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/data/compose/29/firezone",
+          "destination": "/var/firezone"
+        }
+      ]
+    },
+    {
+      "name": "firezone-caddy-1",
+      "image": "caddy:2",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.318714705Z",
+        "FinishedAt": "2026-12-02T21:01:33.693188507Z",
+        "ExitCode": 0
+      },
+      "compose_project": "firezone",
+      "compose_service": "caddy",
+      "compose_working_dir": "/data/compose/29",
+      "networks": {
+        "firezone_firezone-network": {
+          "IPAddress": "172.25.0.2",
+          "Aliases": [
+            "firezone-caddy-1",
+            "caddy"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/data/compose/29/caddy",
+          "destination": "/data/caddy"
+        }
+      ]
+    },
+    {
+      "name": "portainer_agent",
+      "image": "portainer/agent:2.33.2",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.326440571Z",
+        "FinishedAt": "2026-12-02T21:01:33.693067524Z",
+        "ExitCode": 0
+      },
+      "compose_project": null,
+      "compose_service": null,
+      "compose_working_dir": null,
+      "networks": {
+        "bridge": {
+          "IPAddress": "172.17.0.2",
+          "Aliases": null
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/",
+          "destination": "/host"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/run/docker.sock",
+          "destination": "/var/run/docker.sock"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/lib/docker/volumes",
+          "destination": "/var/lib/docker/volumes"
+        }
+      ]
+    },
+    {
+      "name": "firezone-postgres-1",
+      "image": "postgres:15",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.327777682Z",
+        "FinishedAt": "2026-12-02T21:01:33.696818373Z",
+        "ExitCode": 0
+      },
+      "compose_project": "firezone",
+      "compose_service": "postgres",
+      "compose_working_dir": "/data/compose/29/v1",
+      "networks": {
+        "firezone_firezone-network": {
+          "IPAddress": "172.25.0.3",
+          "Aliases": [
+            "firezone-postgres-1",
+            "postgres",
+            "f608600f93c5"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "firezone_postgres-data",
+          "source": "/var/lib/docker/volumes/firezone_postgres-data/_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "node-exporter",
+      "image": "prom/node-exporter:latest",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-12-02T21:01:35.331052334Z",
+        "FinishedAt": "2026-12-02T21:01:33.693346812Z",
+        "ExitCode": 0
+      },
+      "compose_project": "server-health",
+      "compose_service": "node-exporter",
+      "compose_working_dir": "/data/compose/30/v1",
+      "networks": {
+        "server-health_default": {
+          "IPAddress": "172.18.0.2",
+          "Aliases": [
+            "node-exporter",
+            "node-exporter",
+            "7be6cdf8e1de"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/",
+          "destination": "/rootfs"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/proc",
+          "destination": "/host/proc"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/sys",
+          "destination": "/host/sys"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "code": 0,
+    "stdout": "  containerd.service           loaded active running containerd container runtime\n  cron.service                 loaded active running Regular background program processing daemon\n  dbus.service                 loaded active running D-Bus System Message Bus\n  do-agent.service             loaded active running The DigitalOcean Monitoring Agent\n  docker.service               loaded active running Docker Application Container Engine\n  dokku-event-listener.service loaded active running dokku-event-listener process\n  droplet-agent.service        loaded active running The DigitalOcean Droplet Agent\n  getty@tty1.service           loaded active running Getty on tty1\n  multipathd.service           loaded active running Device-Mapper Multipath Device Controller\n  networkd-dispatcher.service  loaded active running Dispatcher daemon for systemd-networkd\n  nginx.service                loaded active running A high performance web server and a reverse proxy server\n  packagekit.service           loaded active running PackageKit Daemon\n  polkit.service               loaded active running Authorization Manager\n  rsyslog.service              loaded active running System Logging Service\n  serial-getty@ttyS0.service   loaded active running Serial Getty on ttyS0\n  snapd.service                loaded active running Snap Daemon\n  ssh.service                  loaded active running OpenBSD Secure Shell server\n  strongswan-starter.service   loaded active running strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf\n  systemd-journald.service     loaded active running Journal Service\n  systemd-logind.service       loaded active running User Login Management\n  systemd-networkd.service     loaded active running Network Configuration\n  systemd-resolved.service     loaded active running Network Name Resolution\n  systemd-timesyncd.service    loaded active running Network Time Synchronization\n  systemd-udevd.service        loaded active running Rule-based Manager for Device Events and Files\n  unattended-upgrades.service  loaded active running Unattended Upgrades Shutdown\n  user@0.service               loaded active running User Manager for UID 0\n",
+    "stderr": ""
+  },
+  "listeners": {
+    "code": 0,
+    "stdout": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=642,fd=13))              \nudp   UNCONN 0      0            0.0.0.0:51820      0.0.0.0:*    users:((\"docker-proxy\",pid=2009,fd=8))                 \nudp   UNCONN 0      0            0.0.0.0:4500       0.0.0.0:*    users:((\"charon\",pid=782,fd=13))                       \nudp   UNCONN 0      0            0.0.0.0:500        0.0.0.0:*    users:((\"charon\",pid=782,fd=12))                       \nudp   UNCONN 0      0               [::]:51820         [::]:*    users:((\"docker-proxy\",pid=2017,fd=8))                 \nudp   UNCONN 0      0                  *:4500             *:*    users:((\"charon\",pid=782,fd=11))                       \nudp   UNCONN 0      0                  *:500              *:*    users:((\"charon\",pid=782,fd=10))                       \ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=791,fd=3))                          \ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=841,fd=8),(\"nginx\",pid=832,fd=8))  \ntcp   LISTEN 0      4096         0.0.0.0:8443       0.0.0.0:*    users:((\"docker-proxy\",pid=1916,fd=8))                 \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=642,fd=14))              \ntcp   LISTEN 0      4096         0.0.0.0:9001       0.0.0.0:*    users:((\"docker-proxy\",pid=1778,fd=8))                 \ntcp   LISTEN 0      4096         0.0.0.0:2376       0.0.0.0:*    users:((\"docker-proxy\",pid=1841,fd=8))                 \ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=841,fd=11),(\"nginx\",pid=832,fd=11))\ntcp   LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*    users:((\"docker-proxy\",pid=1904,fd=8))                 \ntcp   LISTEN 0      4096         0.0.0.0:9100       0.0.0.0:*    users:((\"docker-proxy\",pid=1946,fd=8))                 \ntcp   LISTEN 0      128             [::]:22            [::]:*    users:((\"sshd\",pid=791,fd=4))                          \ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=841,fd=9),(\"nginx\",pid=832,fd=9))  \ntcp   LISTEN 0      4096            [::]:8443          [::]:*    users:((\"docker-proxy\",pid=1923,fd=8))                 \ntcp   LISTEN 0      4096            [::]:9001          [::]:*    users:((\"docker-proxy\",pid=1788,fd=8))                 \ntcp   LISTEN 0      4096            [::]:2376          [::]:*    users:((\"docker-proxy\",pid=1850,fd=8))                 \ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=841,fd=10),(\"nginx\",pid=832,fd=10))\ntcp   LISTEN 0      4096            [::]:8080          [::]:*    users:((\"docker-proxy\",pid=1909,fd=8))                 \ntcp   LISTEN 0      4096            [::]:9100          [::]:*    users:((\"docker-proxy\",pid=1950,fd=8))                 \n",
+    "stderr": ""
+  },
+  "nginx_test": {
+    "code": 0,
+    "stderr": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n",
+    "error": null
+  },
+  "nginx_configs": [
+    {
+      "file": "/etc/nginx/nginx.conf",
+      "directives": [
+        "access_log /var/log/nginx/access.log;",
+        "error_log /var/log/nginx/error.log;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/default",
+      "directives": [
+        "listen 80 default_server;",
+        "listen [::]:80 default_server;",
+        "root /var/www/html;",
+        "server_name _;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/vpn",
+      "directives": [
+        "upstream vpn-8443 {",
+        "server 127.0.0.1:8443;",
+        "upstream vpn-8080 {",
+        "server 127.0.0.1:8080;",
+        "listen      [::]:80;",
+        "listen      80;",
+        "server_name vpn.wearesection.com;",
+        "access_log  /var/log/nginx/vpn-access.log;",
+        "error_log   /var/log/nginx/vpn-error.log;",
+        "listen      [::]:443 ssl http2;",
+        "listen      443 ssl http2;",
+        "server_name vpn.wearesection.com;",
+        "ssl_certificate\t/etc/letsencrypt/live/vpn.wearesection.com/fullchain.pem;",
+        "access_log  /var/log/nginx/vpn-access.log;",
+        "error_log   /var/log/nginx/vpn-error.log;",
+        "proxy_pass http://vpn-8080;"
+      ]
+    }
+  ],
+  "document_roots": [
+    {
+      "config": "/etc/nginx/sites-enabled/default",
+      "path": "/var/www/html",
+      "exists": true,
+      "is_directory": true
+    }
+  ],
+  "ssh_stderr": "",
+  "ip": "206.189.85.45"
+}

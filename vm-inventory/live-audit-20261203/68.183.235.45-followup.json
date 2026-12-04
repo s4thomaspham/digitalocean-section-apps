@@ -1,0 +1,165 @@
+{
+  "collected_utc": "2026-12-03T10:28:43.621611Z",
+  "hostname": "runners",
+  "dns": {
+    "sentry.wearesection.com": [
+      "104.248.97.241"
+    ],
+    "order.wearesection.com": [
+      "163.47.8.146"
+    ],
+    "auth.wearesection.com": [
+      "163.47.8.146"
+    ],
+    "auth.ripplewerkz.co": [
+      "163.47.8.146"
+    ],
+    "agents.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "agents-2.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "mongodb.cms2.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "uptime.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "vpn.wearesection.com": [
+      "146.190.5.36"
+    ]
+  },
+  "docker_ps_retry": {
+    "code": 0,
+    "containers": [
+      {
+        "ID": "8bd465091170",
+        "Names": "section-github-runner-runner-2",
+        "Image": "s4keeiyuan/github-actions-image:latest",
+        "Status": "Up 5 weeks",
+        "Ports": ""
+      },
+      {
+        "ID": "41baacae6942",
+        "Names": "section-github-runner-runner-4",
+        "Image": "s4keeiyuan/github-actions-image:latest",
+        "Status": "Up 5 weeks",
+        "Ports": ""
+      },
+      {
+        "ID": "3a82bb2ad1a5",
+        "Names": "section-github-runner-runner-3",
+        "Image": "s4keeiyuan/github-actions-image:latest",
+        "Status": "Up 5 weeks",
+        "Ports": ""
+      },
+      {
+        "ID": "f35c4bd28a97",
+        "Names": "section-github-runner-runner-1",
+        "Image": "s4keeiyuan/github-actions-image:latest",
+        "Status": "Up 5 weeks",
+        "Ports": ""
+      },
+      {
+        "ID": "eac42a2d699a",
+        "Names": "mongo-express",
+        "Image": "mongo-express:latest",
+        "Status": "Up About a minute",
+        "Ports": "0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp"
+      },
+      {
+        "ID": "d784d62ccba2",
+        "Names": "simstudio-simstudio-1",
+        "Image": "ghcr.io/simstudioai/simstudio:latest",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "0.0.0.0:8080->3000/tcp, [::]:8080->3000/tcp"
+      },
+      {
+        "ID": "eedf23516a86",
+        "Names": "simstudio-realtime-1",
+        "Image": "ghcr.io/simstudioai/realtime:latest",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "0.0.0.0:3002->3002/tcp, [::]:3002->3002/tcp"
+      },
+      {
+        "ID": "37ee8b1a56a3",
+        "Names": "simstudio-redis-1",
+        "Image": "redis:6-alpine",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "6379/tcp"
+      },
+      {
+        "ID": "5d2b6f94073e",
+        "Names": "simstudio-db-1",
+        "Image": "pgvector/pgvector:pg17",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp"
+      },
+      {
+        "ID": "8ba00173f3cd",
+        "Names": "n8n-n8n-worker-1",
+        "Image": "docker.n8n.io/n8nio/n8n",
+        "Status": "Up 5 weeks",
+        "Ports": "5678/tcp"
+      },
+      {
+        "ID": "69819dae0bf7",
+        "Names": "n8n-n8n-1",
+        "Image": "docker.n8n.io/n8nio/n8n",
+        "Status": "Up 5 weeks",
+        "Ports": "0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp"
+      },
+      {
+        "ID": "b9cf6c1d42e1",
+        "Names": "n8n-postgres-1",
+        "Image": "postgres:16",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "5432/tcp"
+      },
+      {
+        "ID": "4e09d92b7ae9",
+        "Names": "n8n-redis-1",
+        "Image": "redis:6-alpine",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "6379/tcp"
+      },
+      {
+        "ID": "d55dc0d27a01",
+        "Names": "kener",
+        "Image": "rajnandan1/kener:latest",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp"
+      },
+      {
+        "ID": "e16dfe1b40dc",
+        "Names": "kener-redis",
+        "Image": "redis:7-alpine",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "6379/tcp"
+      },
+      {
+        "ID": "7882bd3d3ae5",
+        "Names": "hawser",
+        "Image": "ghcr.io/finsys/hawser:latest",
+        "Status": "Up 5 weeks (healthy)",
+        "Ports": "0.0.0.0:2376->2376/tcp, [::]:2376->2376/tcp"
+      },
+      {
+        "ID": "66dc6261bb3e",
+        "Names": "node-exporter",
+        "Image": "prom/node-exporter:latest",
+        "Status": "Up 5 weeks",
+        "Ports": "0.0.0.0:9100->9100/tcp, [::]:9100->9100/tcp"
+      },
+      {
+        "ID": "47715959c5c4",
+        "Names": "portainer_agent",
+        "Image": "portainer/agent:2.27.0",
+        "Status": "Up 5 weeks",
+        "Ports": "0.0.0.0:9001->9001/tcp, [::]:9001->9001/tcp"
+      }
+    ],
+    "stderr": ""
+  }
+}

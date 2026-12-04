@@ -1,0 +1,42 @@
+{
+  "order_path_exists": {
+    "/mnt/ext1/order": false,
+    "/var/www/order": false
+  },
+  "authentik_config_metadata": {
+    "stdout": "/etc/nginx/sites-enabled/authentik | modified=2023-05-31 16:17:11.412820305 +0800\n",
+    "stderr": "",
+    "code": 0
+  },
+  "dns": {
+    "uptime.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "mongodb.cms2.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "auth.wearesection.com": [
+      "163.47.8.146"
+    ],
+    "agents.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "agents-2.cms.wearesection.com": [
+      "68.183.235.45"
+    ],
+    "vpn.wearesection.com": [
+      "146.190.5.36"
+    ],
+    "auth.ripplewerkz.co": [
+      "163.47.8.146"
+    ],
+    "order.wearesection.com": [
+      "163.47.8.146"
+    ],
+    "sentry.wearesection.com": [
+      "104.248.97.241"
+    ]
+  },
+  "collected_utc": "2026-12-03T10:30:04.473680Z",
+  "hostname": "ocbc-only"
+}

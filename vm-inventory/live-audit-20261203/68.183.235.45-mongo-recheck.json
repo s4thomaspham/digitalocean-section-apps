@@ -1,0 +1,15 @@
+{
+  "collected_utc": "2026-12-03T10:33:55.875860+00:00",
+  "mongo_express_state": {
+    "restart_count": 37283,
+    "restarting": false,
+    "started_at": "2026-12-03T10:32:32.920447433Z",
+    "status": "running"
+  },
+  "local_https_head_recheck": {
+    "domain": "mongodb.cms2.wearesection.com",
+    "status": 502,
+    "remote_ip": "127.0.0.1",
+    "note": "Second unauthenticated local HTTPS root HEAD still returned 502."
+  }
+}

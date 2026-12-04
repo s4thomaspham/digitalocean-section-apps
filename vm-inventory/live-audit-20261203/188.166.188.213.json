@@ -1,0 +1,1618 @@
+{
+  "os": {
+    "code": 0,
+    "stdout": "NAME=\"Ubuntu\"\nVERSION=\"16.04.7 LTS (Xenial Xerus)\"\nID=ubuntu\nID_LIKE=debian\nPRETTY_NAME=\"Ubuntu 16.04.7 LTS\"\nVERSION_ID=\"16.04\"\nHOME_URL=\"http://www.ubuntu.com/\"\nSUPPORT_URL=\"http://help.ubuntu.com/\"\nBUG_REPORT_URL=\"http://bugs.launchpad.net/ubuntu/\"\nVERSION_CODENAME=xenial\nUBUNTU_CODENAME=xenial\n",
+    "stderr": ""
+  },
+  "docker_ps_error": null,
+  "nginx_test": {
+    "code": 0,
+    "error": null,
+    "stderr": "nginx: [warn] \"ssl_stapling\" ignored, no OCSP responder URL in the certificate\nnginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n"
+  },
+  "uptime": {
+    "code": 0,
+    "stdout": " 18:27:40 up 1276 days, 19 min,  0 users,  load average: 0.75, 0.46, 0.52\n",
+    "stderr": ""
+  },
+  "nginx_configs": [
+    {
+      "file": "/etc/nginx/nginx.conf",
+      "directives": [
+        "access_log /var/log/nginx/access.log;",
+        "error_log /var/log/nginx/error.log;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/app-cms",
+      "directives": [
+        "listen 80;",
+        "server_name cms.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name cms.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/cms.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/app/public;",
+        "access_log /var/log/nginx/cms/app/access.log;",
+        "error_log /var/log/nginx/cms/app/error.log;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/authentik",
+      "directives": [
+        "upstream authentik {",
+        "server 127.0.0.1:7443;",
+        "listen 80;",
+        "server_name auth.ripplewerkz.co;",
+        "listen 443 ssl;",
+        "server_name auth.ripplewerkz.co;",
+        "error_log /var/log/nginx/authentik/error.api.log warn;",
+        "proxy_pass https://authentik;",
+        "ssl_certificate /etc/letsencrypt/live/auth.ripplewerkz.co/fullchain.pem; # managed by Certbot",
+        "listen 80;",
+        "server_name auth.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name auth.wearesection.com;",
+        "error_log /var/log/nginx/authentik/error.api.log warn;",
+        "proxy_pass https://authentik;",
+        "ssl_certificate /etc/letsencrypt/live/auth.wearesection.com/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/bos",
+      "directives": [
+        "listen 80;",
+        "server_name bos.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name bos.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/bos;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/digitalocean",
+      "directives": [
+        "listen 80;",
+        "server_name ext1.wearesection.com;",
+        "listen 443 ssl deferred;",
+        "server_name ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com-0001/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/html;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "proxy_pass http://localhost:8080;",
+        "root /var/www/html;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "root /var/www/html;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "fastcgi_pass unix:/run/php/php7.4-fpm.sock;",
+        "root /var/www/html;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "root /var/www/html;",
+        "proxy_pass  https://pylon.ocbc.com:15043/;",
+        "error_log /var/log/nginx/error.api.log debug;",
+        "proxy_pass http://localhost:8000;",
+        "proxy_pass http://localhost:8000;",
+        "proxy_pass http://localhost:8001;",
+        "proxy_pass http://localhost:8081;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/dmp",
+      "directives": [
+        "listen 80;",
+        "server_name dmp.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name dmp.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/dmp/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/edmgen",
+      "directives": [
+        "listen 80;",
+        "server_name edmgen.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name edmgen.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/edmgen;",
+        "access_log off;",
+        "access_log off;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/endwaste",
+      "directives": [
+        "listen 80;",
+        "server_name endplasticwaste.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name endplasticwaste.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/endplasticwaste;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/files",
+      "directives": [
+        "listen 80;",
+        "server_name files.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name files.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/upload;",
+        "access_log /var/log/nginx/files/access.log;",
+        "error_log /var/log/nginx/files/error.log;",
+        "access_log /var/log/nginx/files/access-adverts.log;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/frank",
+      "directives": [
+        "listen 80;",
+        "server_name frank.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name frank.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/frank;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/frankv2",
+      "directives": [
+        "listen 80;",
+        "server_name frankv2.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name frankv2.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/frankv2;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/gitea",
+      "directives": [
+        "upstream gitea {",
+        "server 127.0.0.1:3000;",
+        "listen 80;",
+        "server_name git.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name git.ext1.wearesection.com;",
+        "error_log /var/log/nginx/gitea/error.api.log warn;",
+        "proxy_pass http://gitea;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/grafana",
+      "directives": [
+        "upstream grafana {",
+        "server 127.0.0.1:5000;",
+        "listen 80;",
+        "server_name graf.ripplewerkz.co;",
+        "listen 443 ssl;",
+        "server_name graf.ripplewerkz.co;",
+        "error_log /var/log/nginx/grafana/error.api.log warn;",
+        "proxy_pass http://grafana;",
+        "ssl_certificate /etc/letsencrypt/live/graf.ripplewerkz.co/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/meli",
+      "directives": [
+        "upstream meli {",
+        "server 127.0.0.1:9002;",
+        "listen 80;",
+        "server_name preview.wearesection.com *.preview.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name preview.wearesection.com *.preview.wearesection.com;",
+        "error_log /var/log/nginx/meli/error.api.log warn;",
+        "proxy_pass http://meli;",
+        "ssl_certificate /etc/letsencrypt/live/preview.wearesection.com-0005/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/multisite",
+      "directives": [
+        "upstream multisite {",
+        "server 127.0.0.1:8077;",
+        "listen 80;",
+        "server_name multisite.ripplewerkz.co *.multisite.ripplewerkz.co;",
+        "listen 443 ssl;",
+        "server_name multisite.ripplewerkz.co *.multisite.ripplewerkz.co;",
+        "error_log /var/log/nginx/multisite/error.api.log warn;",
+        "proxy_pass http://multisite;",
+        "ssl_certificate /etc/letsencrypt/live/multisite.ripplewerkz.co/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/nespresso",
+      "directives": [
+        "listen 80;",
+        "server_name nespresso-2022.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name nespresso-2022.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/nespresso2022;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/ocbc",
+      "directives": [
+        "listen 80;",
+        "server_name ocbc.ext1.wearesection.com;",
+        "listen [::]:443 ssl http2 ipv6only=on;",
+        "listen 443 ssl http2;",
+        "server_name ocbc.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/ocbc;",
+        "proxy_pass http://localhost:8000;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;",
+        "proxy_pass https://localhost:8081/$1$is_args$args;",
+        "proxy_pass http://localhost:8000;",
+        "proxy_pass http://localhost:7890;",
+        "proxy_pass http://localhost:8080;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/ocbccn",
+      "directives": [
+        "listen 80;",
+        "server_name ocbccn.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name ocbccn.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/ocbccn;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/ocbchk",
+      "directives": [
+        "listen 80;",
+        "server_name ocbchk.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name ocbchk.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/ocbchk;",
+        "proxy_pass http://localhost:8000;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/ocbcmy",
+      "directives": [
+        "listen 80;",
+        "server_name ocbcmy.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name ocbcmy.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/ocbcmy;",
+        "proxy_pass http://localhost:8000;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/ospl",
+      "directives": [
+        "listen 80;",
+        "server_name ospl.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name ospl.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/ospl;",
+        "proxy_pass http://localhost:8000;",
+        "fastcgi_pass unix:/run/php/php7.1-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/pipeline",
+      "directives": [
+        "upstream pipeline {",
+        "server 127.0.0.1:49154;",
+        "listen 80;",
+        "server_name pipe.ripplewerkz.co;",
+        "listen 443 ssl;",
+        "server_name pipe.ripplewerkz.co;",
+        "error_log /var/log/nginx/pipeline/error.api.log warn;",
+        "proxy_pass http://pipeline;",
+        "ssl_certificate /etc/letsencrypt/live/pipe.ripplewerkz.co/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/placeholder",
+      "directives": [
+        "listen 80;",
+        "server_name placeholder.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name placeholder.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/cardpromos/public;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/pma",
+      "directives": [
+        "listen 80;",
+        "server_name pma.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name pma.ext1.wearesection.com;",
+        "root /usr/share/phpmyadmin-5.2.1;",
+        "error_log /var/log/nginx/phpmyadmin/error.api.log warn;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/portainer",
+      "directives": [
+        "upstream portainer {",
+        "server 127.0.0.1:9443;",
+        "listen 80;",
+        "server_name port.ripplewerkz.co panel1d.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name port.ripplewerkz.co panel1d.wearesection.com;",
+        "error_log /var/log/nginx/portainer/error.api.log warn;",
+        "proxy_pass https://portainer;",
+        "ssl_certificate /etc/letsencrypt/live/port.ripplewerkz.co/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/promomy-cms",
+      "directives": [
+        "listen 80;",
+        "server_name promo-my.cms.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name promo-my.cms.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/promo-my.cms.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/cardpromos-my/public;",
+        "access_log /var/log/nginx/cms/promo-my/access.log;",
+        "error_log /var/log/nginx/cms/promo-my/error.log;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/promosg-cms",
+      "directives": [
+        "listen 80;",
+        "server_name promo-sg.cms.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name promo-sg.cms.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/promo-sg.cms.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/cardpromos/public;",
+        "access_log /var/log/nginx/cms/promo-sg/access.log;",
+        "error_log /var/log/nginx/cms/promo-sg/error.log;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/pru",
+      "directives": [
+        "listen 80;",
+        "server_name pru.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name pru.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /var/www/pru;",
+        "proxy_pass http://localhost:8000;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/tags",
+      "directives": [
+        "listen 80;",
+        "server_name tags.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name tags.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/scripts;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/customerror.conf",
+      "directives": [
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;",
+        "root /var/www/;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/tracker",
+      "directives": [
+        "listen 80;",
+        "server_name tracker.cms.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name tracker.cms.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/tracker.cms.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/tracker/public;",
+        "access_log /var/log/nginx/cms/tracker/access.log;",
+        "error_log /var/log/nginx/cms/tracker/error.log;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/uptime",
+      "directives": [
+        "upstream uptime {",
+        "server 127.0.0.1:3001;",
+        "listen 80;",
+        "server_name uptime.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name uptime.wearesection.com;",
+        "error_log /var/log/nginx/uptime/error.api.log warn;",
+        "proxy_pass http://uptime;",
+        "ssl_certificate /etc/letsencrypt/live/uptime.wearesection.com/fullchain.pem; # managed by Certbot"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/voucher",
+      "directives": [
+        "listen 80;",
+        "server_name voucher.ext1.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name voucher.ext1.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/ext1.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/voucher/public;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/workspace-cms",
+      "directives": [
+        "listen 80;",
+        "server_name workspace.cms.wearesection.com;",
+        "listen 443 ssl;",
+        "server_name workspace.cms.wearesection.com;",
+        "ssl_certificate /etc/letsencrypt/live/workspace.cms.wearesection.com/fullchain.pem; # managed by Certbot",
+        "root /mnt/ext1/filesystem/public;",
+        "access_log /var/log/nginx/cms/workspace/access.log;",
+        "error_log /var/log/nginx/cms/workspace/error.log;",
+        "fastcgi_pass unix:/run/php/php8.0-fpm.sock;"
+      ]
+    }
+  ],
+  "container_metadata": [
+    {
+      "networks": {
+        "gitea_default": {
+          "IPAddress": "172.20.0.3",
+          "Aliases": [
+            "server",
+            "19ad0c0fdbd7"
+          ]
+        }
+      },
+      "compose_project": "gitea",
+      "compose_service": "server",
+      "name": "gitea_server_1",
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/mnt/ext1/docker/gitea",
+          "name": null,
+          "destination": "/var/lib/gitea"
+        },
+        {
+          "type": "bind",
+          "source": "/etc/localtime",
+          "name": null,
+          "destination": "/etc/localtime"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/gitea_gitea-config/_data",
+          "name": "gitea_gitea-config",
+          "destination": "/etc/gitea"
+        },
+        {
+          "type": "bind",
+          "source": "/etc/timezone",
+          "name": null,
+          "destination": "/etc/timezone"
+        }
+      ],
+      "image": "gitea/gitea:main-nightly-rootless",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-09-11T05:51:09.200465683Z"
+      },
+      "compose_working_dir": "/home/docker/gitea"
+    },
+    {
+      "networks": {
+        "gitea_default": {
+          "IPAddress": "172.20.0.2",
+          "Aliases": [
+            "439d0ac8755c",
+            "db"
+          ]
+        }
+      },
+      "compose_project": "gitea",
+      "compose_service": "db",
+      "name": "gitea_db_1",
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/gitea_gitea-db/_data",
+          "name": "gitea_gitea-db",
+          "destination": "/var/lib/mysql"
+        }
+      ],
+      "image": "mysql:8.4-oraclelinux8",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-09-11T05:51:07.830931086Z"
+      },
+      "compose_working_dir": "/home/docker/gitea"
+    },
+    {
+      "networks": {
+        "bridge": {
+          "IPAddress": "172.17.0.4",
+          "Aliases": null
+        }
+      },
+      "compose_project": null,
+      "compose_service": null,
+      "name": "hawser",
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/var/run/docker.sock",
+          "name": null,
+          "destination": "/var/run/docker.sock"
+        },
+        {
+          "type": "bind",
+          "source": "/home/docker",
+          "name": null,
+          "destination": "/home/docker"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/1ec684f18c9da4be6bc2bef3082142252bd1d065bdf24a36a5b2e2c2007aaa7d/_data",
+          "name": "1ec684f18c9da4be6bc2bef3082142252bd1d065bdf24a36a5b2e2c2007aaa7d",
+          "destination": "/data/stacks"
+        }
+      ],
+      "image": "ghcr.io/finsys/hawser:latest",
+      "state": {
+        "FinishedAt": "2026-05-05T08:03:56.607779326Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-05-05T08:03:58.127026062Z"
+      },
+      "compose_working_dir": null
+    },
+    {
+      "networks": {
+        "uptimekuma_kuma_network": {
+          "IPAddress": "192.168.144.2",
+          "Aliases": [
+            "uptime-kuma",
+            "uptime-kuma",
+            "5ea40e32b9b0"
+          ]
+        }
+      },
+      "compose_project": "uptimekuma",
+      "compose_service": "uptime-kuma",
+      "name": "uptime-kuma",
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/uptimekuma_uptime-kuma/_data",
+          "name": "uptimekuma_uptime-kuma",
+          "destination": "/app/data"
+        }
+      ],
+      "image": "louislam/uptime-kuma:latest",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-02-26T06:42:56.363342721Z"
+      },
+      "compose_working_dir": "/data/compose/98/v10"
+    },
+    {
+      "networks": {
+        "monitoring_monitoring": {
+          "IPAddress": "172.25.0.2",
+          "Aliases": [
+            "node-exporter",
+            "node-exporter",
+            "2bf2e7009bcd"
+          ]
+        }
+      },
+      "compose_project": "monitoring",
+      "compose_service": "node-exporter",
+      "name": "node-exporter",
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/sys",
+          "name": null,
+          "destination": "/host/sys"
+        },
+        {
+          "type": "bind",
+          "source": "/",
+          "name": null,
+          "destination": "/rootfs"
+        },
+        {
+          "type": "bind",
+          "source": "/proc",
+          "name": null,
+          "destination": "/host/proc"
+        }
+      ],
+      "image": "prom/node-exporter:latest",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-02-12T08:32:34.489694508Z"
+      },
+      "compose_working_dir": "/data/compose/15/v2"
+    },
+    {
+      "networks": {
+        "monitoring_monitoring": {
+          "IPAddress": "172.25.0.3",
+          "Aliases": [
+            "prometheus",
+            "prometheus",
+            "779c8de251be"
+          ]
+        }
+      },
+      "compose_project": "monitoring",
+      "compose_service": "prometheus",
+      "name": "prometheus",
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "/mnt/ext1/docker/monitoring/prometheus.yml",
+          "name": null,
+          "destination": "/etc/prometheus/prometheus.yml"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/monitoring_prometheus_data/_data",
+          "name": "monitoring_prometheus_data",
+          "destination": "/prometheus"
+        }
+      ],
+      "image": "prom/prometheus:latest",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-02-12T08:32:33.701313616Z"
+      },
+      "compose_working_dir": "/data/compose/15/v2"
+    },
+    {
+      "networks": {
+        "monitoring_monitoring": {
+          "IPAddress": "172.25.0.4",
+          "Aliases": [
+            "grafana_container",
+            "grafana",
+            "b7052d5bbf2a"
+          ]
+        }
+      },
+      "compose_project": "monitoring",
+      "compose_service": "grafana",
+      "name": "grafana_container",
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/monitoring_grafana-volume/_data",
+          "name": "monitoring_grafana-volume",
+          "destination": "/var/lib/grafana"
+        }
+      ],
+      "image": "grafana/grafana:latest",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2026-02-12T08:32:34.841787735Z"
+      },
+      "compose_working_dir": "/data/compose/15/v2"
+    },
+    {
+      "networks": {
+        "meli_default": {
+          "IPAddress": "172.22.0.3",
+          "Aliases": [
+            "meli-meli-1",
+            "meli",
+            "6925a6c001f6"
+          ]
+        }
+      },
+      "compose_project": "meli",
+      "compose_service": "meli",
+      "name": "meli-meli-1",
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/meli_files/_data",
+          "name": "meli_files",
+          "destination": "/files"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/meli_data/_data",
+          "name": "meli_data",
+          "destination": "/data"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/meli_config/_data",
+          "name": "meli_config",
+          "destination": "/config"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/60ea679e002c541659aeb9634b0081b9f00720fc5e01c92e4e87b27d11139182/_data",
+          "name": "60ea679e002c541659aeb9634b0081b9f00720fc5e01c92e4e87b27d11139182",
+          "destination": "/caddy/data"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/6e8eb6d4b12c5c05b6dbc2ecc4bfebd6b216427de2af8d2830d7420e8b179c17/_data",
+          "name": "6e8eb6d4b12c5c05b6dbc2ecc4bfebd6b216427de2af8d2830d7420e8b179c17",
+          "destination": "/caddy/config"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/meli_sites/_data",
+          "name": "meli_sites",
+          "destination": "/sites"
+        }
+      ],
+      "image": "getmeli/meli:beta",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2024-09-30T08:52:37.319651781Z"
+      },
+      "compose_working_dir": "/data/compose/20/v5"
+    },
+    {
+      "networks": {
+        "meli_default": {
+          "IPAddress": "172.22.0.2",
+          "Aliases": [
+            "meli-mongo-1",
+            "mongo",
+            "cd9208dfbc27"
+          ]
+        }
+      },
+      "compose_project": "meli",
+      "compose_service": "mongo",
+      "name": "meli-mongo-1",
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/meli_mongodb/_data",
+          "name": "meli_mongodb",
+          "destination": "/data/db"
+        },
+        {
+          "type": "volume",
+          "source": "/var/lib/docker/volumes/b68b287e3c08d42db7286a82a407d0d77fb6e56e6a62a12d42560d3108a86582/_data",
+          "name": "b68b287e3c08d42db7286a82a407d0d77fb6e56e6a62a12d42560d3108a86582",
+          "destination": "/data/configdb"
+        }
+      ],
+      "image": "mongo:4.2-bionic",
+      "state": {
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0,
+        "Running": true,
+        "Status": "running",
+        "StartedAt": "2024-09-30T08:52:36.121569268Z"
+      },
+      "compose_working_dir": "/data/compose/20/v5"
+    }
+  ],
+  "scope": "Read-only runtime and selected routing metadata. No environment values, passwords, private keys or application data exported.",
+  "hostname": "ocbc-only",
+  "containers": [
+    {
+      "Ports": "0.0.0.0:2222->2222/tcp, :::2222->2222/tcp, 0.0.0.0:3000->3000/tcp, :::3000->3000/tcp",
+      "Image": "gitea/gitea:main-nightly-rootless",
+      "Status": "Up 2 months",
+      "ID": "19ad0c0fdbd7",
+      "Names": "gitea_server_1"
+    },
+    {
+      "Ports": "3306/tcp, 33060/tcp",
+      "Image": "mysql:8.4-oraclelinux8",
+      "Status": "Up 2 months",
+      "ID": "439d0ac8755c",
+      "Names": "gitea_db_1"
+    },
+    {
+      "Ports": "0.0.0.0:2376->2376/tcp, :::2376->2376/tcp",
+      "Image": "ghcr.io/finsys/hawser:latest",
+      "Status": "Up 7 months (healthy)",
+      "ID": "36cae32b055f",
+      "Names": "hawser"
+    },
+    {
+      "Ports": "0.0.0.0:3001->3001/tcp, :::3001->3001/tcp",
+      "Image": "louislam/uptime-kuma:latest",
+      "Status": "Up 9 months (healthy)",
+      "ID": "5ea40e32b9b0",
+      "Names": "uptime-kuma"
+    },
+    {
+      "Ports": "9100/tcp",
+      "Image": "prom/node-exporter:latest",
+      "Status": "Up 9 months",
+      "ID": "2bf2e7009bcd",
+      "Names": "node-exporter"
+    },
+    {
+      "Ports": "9090/tcp",
+      "Image": "prom/prometheus:latest",
+      "Status": "Up 9 months",
+      "ID": "779c8de251be",
+      "Names": "prometheus"
+    },
+    {
+      "Ports": "0.0.0.0:5000->3000/tcp, :::5000->3000/tcp",
+      "Image": "grafana/grafana:latest",
+      "Status": "Up 9 months",
+      "ID": "b7052d5bbf2a",
+      "Names": "grafana_container"
+    },
+    {
+      "Ports": "443/tcp, 2019/tcp, 0.0.0.0:9002->80/tcp, :::9002->80/tcp",
+      "Image": "getmeli/meli:beta",
+      "Status": "Up 2 years",
+      "ID": "6925a6c001f6",
+      "Names": "meli-meli-1"
+    },
+    {
+      "Ports": "27017/tcp",
+      "Image": "mongo:4.2-bionic",
+      "Status": "Up 2 years",
+      "ID": "cd9208dfbc27",
+      "Names": "meli-mongo-1"
+    }
+  ],
+  "collected_utc": "2026-12-03T10:27:40.947912Z",
+  "document_roots": [
+    {
+      "path": "/var/www/app/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/app-cms",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/bos",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/bos",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/html",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/digitalocean",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/html",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/digitalocean",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/html",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/digitalocean",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/html",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/digitalocean",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/html",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/digitalocean",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/dmp/",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/dmp",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/edmgen",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/edmgen",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/endplasticwaste",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/endwaste",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/upload",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/files",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/frank",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/frank",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/frankv2",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/frankv2",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/nespresso2022",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/nespresso",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/ocbc",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/ocbc",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/ocbccn",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/ocbccn",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/ocbchk",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/ocbchk",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/ocbcmy",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/ocbcmy",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/ospl",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/ospl",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/cardpromos/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/placeholder",
+      "is_directory": true
+    },
+    {
+      "path": "/usr/share/phpmyadmin-5.2.1",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/pma",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/cardpromos-my/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/promomy-cms",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/cardpromos/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/promosg-cms",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/pru",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/pru",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/scripts",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/tags",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/var/www/",
+      "exists": true,
+      "config": "/etc/nginx/customerror.conf",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/tracker/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/tracker",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/voucher/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/voucher",
+      "is_directory": true
+    },
+    {
+      "path": "/mnt/ext1/filesystem/public",
+      "exists": true,
+      "config": "/etc/nginx/sites-enabled/workspace-cms",
+      "is_directory": true
+    }
+  ],
+  "listeners": {
+    "code": 0,
+    "stdout": "Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Port              \ntcp    LISTEN     0      128       *:2376                  *:*                   users:((\"docker-proxy\",pid=20487,fd=4))\ntcp    LISTEN     0      128       *:5000                  *:*                   users:((\"docker-proxy\",pid=571,fd=4))\ntcp    LISTEN     0      128       *:9002                  *:*                   users:((\"docker-proxy\",pid=3764,fd=4))\ntcp    LISTEN     0      80        *:3306                  *:*                   users:((\"mysqld\",pid=1566,fd=14))\ntcp    LISTEN     0      10     127.0.0.1:587                   *:*                   users:((\"sendmail-mta\",pid=6490,fd=5))\ntcp    LISTEN     0      128    127.0.0.1:6379                  *:*                   users:((\"redis-server\",pid=1576,fd=4))\ntcp    LISTEN     0      128       *:2222                  *:*                   users:((\"docker-proxy\",pid=20200,fd=4))\ntcp    LISTEN     0      128       *:80                    *:*                   users:((\"nginx\",pid=19949,fd=29),(\"nginx\",pid=19948,fd=29),(\"nginx\",pid=19947,fd=29),(\"nginx\",pid=19946,fd=29),(\"nginx\",pid=18655,fd=29))\ntcp    LISTEN     0      128       *:22                    *:*                   users:((\"sshd\",pid=11940,fd=3))\ntcp    LISTEN     0      128       *:3000                  *:*                   users:((\"docker-proxy\",pid=20165,fd=4))\ntcp    LISTEN     0      128       *:3001                  *:*                   users:((\"docker-proxy\",pid=22249,fd=4))\ntcp    LISTEN     0      10     127.0.0.1:25                    *:*                   users:((\"sendmail-mta\",pid=6490,fd=3))\ntcp    LISTEN     0      128       *:443                   *:*                   users:((\"nginx\",pid=19949,fd=30),(\"nginx\",pid=19948,fd=30),(\"nginx\",pid=19947,fd=30),(\"nginx\",pid=19946,fd=30),(\"nginx\",pid=18655,fd=30))\ntcp    LISTEN     0      128      :::2376                 :::*                   users:((\"docker-proxy\",pid=20507,fd=4))\ntcp    LISTEN     0      128      :::5000                 :::*                   users:((\"docker-proxy\",pid=590,fd=4))\ntcp    LISTEN     0      128      :::9002                 :::*                   users:((\"docker-proxy\",pid=3781,fd=4))\ntcp    LISTEN     0      128      :::2222                 :::*                   users:((\"docker-proxy\",pid=20206,fd=4))\ntcp    LISTEN     0      128      :::22                   :::*                   users:((\"sshd\",pid=11940,fd=4))\ntcp    LISTEN     0      128      :::3000                 :::*                   users:((\"docker-proxy\",pid=20183,fd=4))\ntcp    LISTEN     0      128      :::443                  :::*                   users:((\"nginx\",pid=19949,fd=31),(\"nginx\",pid=19948,fd=31),(\"nginx\",pid=19947,fd=31),(\"nginx\",pid=19946,fd=31),(\"nginx\",pid=18655,fd=31))\ntcp    LISTEN     0      128      :::8000                 :::*                   users:((\"node\",pid=25172,fd=20))\n",
+    "stderr": ""
+  },
+  "services": {
+    "code": 0,
+    "stdout": "accounts-daemon.service     loaded active running Accounts Service\nacpid.service               loaded active running ACPI event daemon\natd.service                 loaded active running Deferred execution scheduler\ncontainerd.service          loaded active running containerd container runtime\ncron.service                loaded active running Regular background program processing daemon\ndbus.service                loaded active running D-Bus System Message Bus\ndo-agent.service            loaded active running The DigitalOcean Monitoring Agent\ndocker.service              loaded active running Docker Application Container Engine\ndroplet-agent.service       loaded active running The DigitalOcean Droplet Agent\nfail2ban.service            loaded active running Fail2Ban Service\ngetty@tty1.service          loaded active running Getty on tty1\nincron.service              loaded active running file system events scheduler\nirqbalance.service          loaded active running LSB: daemon to balance interrupts for SMP systems\niscsid.service              loaded active running iSCSI initiator daemon (iscsid)\nlvm2-lvmetad.service        loaded active running LVM2 metadata daemon\nlxcfs.service               loaded active running FUSE filesystem for LXC\nmdadm.service               loaded active running LSB: MD monitoring daemon\nmysql.service               loaded active running MySQL Community Server\nnginx.service               loaded active running A high performance web server and a reverse proxy server\nphp7.0-fpm.service          loaded active running The PHP 7.0 FastCGI Process Manager\nphp7.1-fpm.service          loaded active running The PHP 7.1 FastCGI Process Manager\nphp7.4-fpm.service          loaded active running The PHP 7.4 FastCGI Process Manager\nphp8.0-fpm.service          loaded active running The PHP 8.0 FastCGI Process Manager\npm2-root.service            loaded active running PM2 process manager\npolkitd.service             loaded active running Authenticate and Authorize Users to Run Privileged Tasks\nredis-server.service        loaded active running Advanced key-value store\nrsyslog.service             loaded active running System Logging Service\nsendmail.service            loaded active running LSB: powerful, efficient, and scalable Mail Transport Agent\nserial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0\nsnapd.service               loaded active running Snap Daemon\nssh.service                 loaded active running OpenBSD Secure Shell server\nsupervisor.service          loaded active running Supervisor process control system for UNIX\nsystemd-journald.service    loaded active running Journal Service\nsystemd-logind.service      loaded active running Login Service\nsystemd-timesyncd.service   loaded active running Network Time Synchronization\nsystemd-udevd.service       loaded active running udev Kernel Device Manager\nunattended-upgrades.service loaded active running Unattended Upgrades Shutdown\nuser@0.service              loaded active running User Manager for UID 0\nuser@1000.service           loaded active running User Manager for UID 1000\nuser@1005.service           loaded active running User Manager for UID 1005\nuser@1006.service           loaded active running User Manager for UID 1006\n",
+    "stderr": ""
+  },
+  "disk": {
+    "code": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1       156G  128G   29G  82% /\n/dev/sda        197G  143G   46G  76% /mnt/ext1\n/dev/loop9      106M  106M     0 100% /snap/core/17284\n/dev/loop10     106M  106M     0 100% /snap/core/17292\n/dev/loop2       64M   64M     0 100% /snap/core20/2922\n/dev/loop0       56M   56M     0 100% /snap/core18/3084\n/dev/loop5       67M   67M     0 100% /snap/core24/2124\n/dev/loop6       68M   68M     0 100% /snap/certbot/5911\n/dev/loop11     6.7M  6.7M     0 100% /snap/certbot-dns-digitalocean/5653\n/dev/loop14      26M   26M     0 100% /snap/certbot-dns-cloudflare/5656\n/dev/loop12      67M   67M     0 100% /snap/core24/2307\n/dev/loop7      6.7M  6.7M     0 100% /snap/certbot-dns-digitalocean/5682\n/dev/loop15      68M   68M     0 100% /snap/certbot/5940\n/dev/loop16      26M   26M     0 100% /snap/certbot-dns-cloudflare/5685\n/dev/loop3       64M   64M     0 100% /snap/core20/3015\n/dev/loop4       56M   56M     0 100% /snap/core18/3267\n",
+    "stderr": ""
+  },
+  "ssh_stderr": "",
+  "ip": "188.166.188.213"
+}
