@@ -1,0 +1,76 @@
+{
+  "collected_utc": "2026-12-03T10:34:12.708930+00:00",
+  "installed_packages": [
+    {
+      "package": "cloudpanel",
+      "version": "1.0.5-1+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "nginx",
+      "version": "1.18.0-6~clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-common",
+      "version": "1.18.0-6~clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-full",
+      "version": "1.18.0-6~clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "php7.1-fpm",
+      "version": "7.1.33-3+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "php7.2-fpm",
+      "version": "7.2.34-1+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "php7.3-fpm",
+      "version": "7.3.26-1+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "php7.4-fpm",
+      "version": "7.4.14-1+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "php8.0-fpm",
+      "version": "8.0.1-1+clp-buster",
+      "status": "installed"
+    },
+    {
+      "package": "postgresql-12",
+      "version": "12.6-1.pgdg100+1",
+      "status": "installed"
+    },
+    {
+      "package": "postgresql-client-12",
+      "version": "12.6-1.pgdg100+1",
+      "status": "installed"
+    },
+    {
+      "package": "postgresql-client-common",
+      "version": "225.pgdg100+1",
+      "status": "installed"
+    },
+    {
+      "package": "postgresql-common",
+      "version": "225.pgdg100+1",
+      "status": "installed"
+    },
+    {
+      "package": "redis-server",
+      "version": "5:5.0.3-4+deb10u2",
+      "status": "installed"
+    }
+  ],
+  "stderr": ""
+}

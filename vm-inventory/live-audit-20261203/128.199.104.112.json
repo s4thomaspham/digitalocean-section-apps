@@ -1,0 +1,465 @@
+{
+  "collected_utc": "2026-12-03T10:27:40.968355Z",
+  "hostname": "astaroar",
+  "scope": "Read-only runtime and selected routing metadata. No environment values, passwords, private keys or application data exported.",
+  "os": {
+    "code": 0,
+    "stdout": "PRETTY_NAME=\"Debian GNU/Linux 10 (buster)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"10\"\nVERSION=\"10 (buster)\"\nVERSION_CODENAME=buster\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "stderr": ""
+  },
+  "disk": {
+    "code": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        60G   34G   23G  60% /\n",
+    "stderr": ""
+  },
+  "uptime": {
+    "code": 0,
+    "stdout": " 10:27:40 up 1273 days,  7:35,  2 users,  load average: 0.23, 0.15, 0.15\n",
+    "stderr": ""
+  },
+  "containers": [
+    {
+      "ID": "b6c28e2831a4",
+      "Names": "glitchtip-postgres-1",
+      "Image": "postgres:17",
+      "Status": "Up 6 months",
+      "Ports": "5432/tcp"
+    },
+    {
+      "ID": "6b3444cea66d",
+      "Names": "glitchtip-redis-1",
+      "Image": "valkey/valkey:9",
+      "Status": "Up 6 months",
+      "Ports": "6379/tcp"
+    },
+    {
+      "ID": "60316b5a40b5",
+      "Names": "glitchtip-worker-1",
+      "Image": "glitchtip/glitchtip:6",
+      "Status": "Up 7 months",
+      "Ports": "8000/tcp"
+    },
+    {
+      "ID": "099111471cce",
+      "Names": "glitchtip-web-1",
+      "Image": "glitchtip/glitchtip:6",
+      "Status": "Up 7 months",
+      "Ports": "0.0.0.0:8000->8000/tcp, :::8000->8000/tcp"
+    },
+    {
+      "ID": "f211b2536e5e",
+      "Names": "glitchtip-migrate-1",
+      "Image": "glitchtip/glitchtip:6",
+      "Status": "Exited (0) 6 months ago",
+      "Ports": ""
+    },
+    {
+      "ID": "4d9bdf0121c7",
+      "Names": "hawser",
+      "Image": "ghcr.io/finsys/hawser:latest",
+      "Status": "Up 7 months (healthy)",
+      "Ports": "0.0.0.0:2376->2376/tcp, :::2376->2376/tcp"
+    },
+    {
+      "ID": "02734539aac7",
+      "Names": "node-exporter",
+      "Image": "prom/node-exporter:latest",
+      "Status": "Up 2 years",
+      "Ports": "0.0.0.0:9100->9100/tcp, :::9100->9100/tcp"
+    },
+    {
+      "ID": "97c49e69b335",
+      "Names": "portainer_agent",
+      "Image": "portainer/agent:2.18.4",
+      "Status": "Up 3 years",
+      "Ports": "0.0.0.0:9001->9001/tcp, :::9001->9001/tcp"
+    }
+  ],
+  "docker_ps_error": null,
+  "container_metadata": [
+    {
+      "name": "glitchtip-postgres-1",
+      "image": "postgres:17",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-05-18T07:43:14.77318619Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "glitchtip",
+      "compose_service": "postgres",
+      "compose_working_dir": "/home/docker/glitchtip",
+      "networks": {
+        "glitchtip_default": {
+          "IPAddress": "172.26.0.3",
+          "Aliases": [
+            "glitchtip-postgres-1",
+            "postgres",
+            "b6c28e2831a4"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "glitchtip_pg-data",
+          "source": "/var/lib/docker/volumes/glitchtip_pg-data/_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    {
+      "name": "glitchtip-redis-1",
+      "image": "valkey/valkey:9",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-05-18T07:43:14.783296819Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "glitchtip",
+      "compose_service": "redis",
+      "compose_working_dir": "/home/docker/glitchtip",
+      "networks": {
+        "glitchtip_default": {
+          "IPAddress": "172.26.0.2",
+          "Aliases": [
+            "glitchtip-redis-1",
+            "redis",
+            "6b3444cea66d"
+          ]
+        }
+      },
+      "mounts": []
+    },
+    {
+      "name": "glitchtip-worker-1",
+      "image": "glitchtip/glitchtip:6",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-05-06T03:51:17.83097408Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "glitchtip",
+      "compose_service": "worker",
+      "compose_working_dir": "/home/docker/glitchtip",
+      "networks": {
+        "glitchtip_default": {
+          "IPAddress": "172.26.0.4",
+          "Aliases": [
+            "glitchtip-worker-1",
+            "worker",
+            "60316b5a40b5"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "glitchtip_uploads",
+          "source": "/var/lib/docker/volumes/glitchtip_uploads/_data",
+          "destination": "/code/uploads"
+        }
+      ]
+    },
+    {
+      "name": "glitchtip-web-1",
+      "image": "glitchtip/glitchtip:6",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-05-06T03:51:17.975055509Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "glitchtip",
+      "compose_service": "web",
+      "compose_working_dir": "/home/docker/glitchtip",
+      "networks": {
+        "glitchtip_default": {
+          "IPAddress": "172.26.0.5",
+          "Aliases": [
+            "glitchtip-web-1",
+            "web",
+            "099111471cce"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "glitchtip_uploads",
+          "source": "/var/lib/docker/volumes/glitchtip_uploads/_data",
+          "destination": "/code/uploads"
+        }
+      ]
+    },
+    {
+      "name": "glitchtip-migrate-1",
+      "image": "glitchtip/glitchtip:6",
+      "state": {
+        "Status": "exited",
+        "Running": false,
+        "StartedAt": "2026-05-18T07:43:15.584703081Z",
+        "FinishedAt": "2026-05-18T07:43:39.614694805Z",
+        "ExitCode": 0
+      },
+      "compose_project": "glitchtip",
+      "compose_service": "migrate",
+      "compose_working_dir": "/home/docker/glitchtip",
+      "networks": {
+        "glitchtip_default": {
+          "IPAddress": "",
+          "Aliases": [
+            "glitchtip-migrate-1",
+            "migrate",
+            "f211b2536e5e"
+          ]
+        }
+      },
+      "mounts": []
+    },
+    {
+      "name": "hawser",
+      "image": "ghcr.io/finsys/hawser:latest",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2026-05-05T07:49:04.19094914Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "dockhand",
+      "compose_service": "hawser",
+      "compose_working_dir": "/home/docker/dockhand",
+      "networks": {
+        "dockhand_default": {
+          "IPAddress": "172.27.0.2",
+          "Aliases": [
+            "hawser",
+            "hawser",
+            "4d9bdf0121c7"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/run/docker.sock",
+          "destination": "/var/run/docker.sock"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/home/docker",
+          "destination": "/home/docker"
+        },
+        {
+          "type": "volume",
+          "name": "0172111ee466f5c7c20e6dcfbb446b6cd84c373aa13ba596310c74c0d965d1c3",
+          "source": "/var/lib/docker/volumes/0172111ee466f5c7c20e6dcfbb446b6cd84c373aa13ba596310c74c0d965d1c3/_data",
+          "destination": "/data/stacks"
+        }
+      ]
+    },
+    {
+      "name": "node-exporter",
+      "image": "prom/node-exporter:latest",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2024-04-25T03:43:17.606403935Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": "nodeexporter",
+      "compose_service": "node-exporter",
+      "compose_working_dir": "/home/nodeexporter",
+      "networks": {
+        "nodeexporter_default": {
+          "IPAddress": "172.23.0.2",
+          "Aliases": [
+            "node-exporter",
+            "node-exporter",
+            "02734539aac7"
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/proc",
+          "destination": "/host/proc"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/sys",
+          "destination": "/host/sys"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/",
+          "destination": "/rootfs"
+        }
+      ]
+    },
+    {
+      "name": "portainer_agent",
+      "image": "portainer/agent:2.18.4",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "StartedAt": "2023-08-29T06:42:09.594545877Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "ExitCode": 0
+      },
+      "compose_project": null,
+      "compose_service": null,
+      "compose_working_dir": null,
+      "networks": {
+        "bridge": {
+          "IPAddress": "172.17.0.2",
+          "Aliases": null
+        }
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/lib/docker/volumes",
+          "destination": "/var/lib/docker/volumes"
+        },
+        {
+          "type": "bind",
+          "name": null,
+          "source": "/var/run/docker.sock",
+          "destination": "/var/run/docker.sock"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "code": 0,
+    "stdout": "chrony.service              loaded active running chrony, an NTP client/server                            \nclp-agent.service           loaded active running clp-agent                                               \nclp-nginx.service           loaded active running A high performance web server and a reverse proxy server\nclp-php-fpm.service         loaded active running The CLP PHP 7.3 FastCGI Process Manager                 \nclp-redis-server.service    loaded active running Advanced key-value store                                \ncontainerd.service          loaded active running containerd container runtime                            \ncron.service                loaded active running Regular background program processing daemon            \ndbus.service                loaded active running D-Bus System Message Bus                                \ndo-agent.service            loaded active running The DigitalOcean Monitoring Agent                       \ndocker.service              loaded active running Docker Application Container Engine                     \ndroplet-agent.service       loaded active running The DigitalOcean Droplet Agent                          \nfail2ban.service            loaded active running Fail2Ban Service                                        \ngetty@tty1.service          loaded active running Getty on tty1                                           \nmysql.service               loaded active running Percona Server                                          \nnginx.service               loaded active running A high performance web server and a reverse proxy server\nphp7.1-fpm.service          loaded active running The PHP 7.1 FastCGI Process Manager                     \nphp7.2-fpm.service          loaded active running The PHP 7.2 FastCGI Process Manager                     \nphp7.3-fpm.service          loaded active running The PHP 7.3 FastCGI Process Manager                     \nphp7.4-fpm.service          loaded active running The PHP 7.4 FastCGI Process Manager                     \nphp8.0-fpm.service          loaded active running The PHP 8.0 FastCGI Process Manager                     \npolkit.service              loaded active running Authorization Manager                                   \npostfix@-.service           loaded active running Postfix Mail Transport Agent (instance -)               \npostgresql@12-main.service  loaded active running PostgreSQL Cluster 12-main                              \nproftpd.service             loaded active running LSB: Starts ProFTPD daemon                              \nredis-server.service        loaded active running Advanced key-value store                                \nrsyslog.service             loaded active running System Logging Service                                  \nserial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0                                   \nssh.service                 loaded active running OpenBSD Secure Shell server                             \nsystemd-journald.service    loaded active running Journal Service                                         \nsystemd-logind.service      loaded active running Login Service                                           \nsystemd-resolved.service    loaded active running Network Name Resolution                                 \nsystemd-udevd.service       loaded active running udev Kernel Device Manager                              \nunattended-upgrades.service loaded active running Unattended Upgrades Shutdown                            \nunscd.service               loaded active running Name Service Cache Daemon                               \nuser@0.service              loaded active running User Manager for UID 0                                  \nuser@1003.service           loaded active running User Manager for UID 1003                               \n",
+    "stderr": ""
+  },
+  "listeners": {
+    "code": 0,
+    "stdout": "Netid   State    Recv-Q   Send-Q     Local Address:Port     Peer Address:Port                                                                                   \nudp     UNCONN   0        0          127.0.0.53%lo:53            0.0.0.0:*       users:((\"systemd-resolve\",pid=18600,fd=17))                                    \nudp     UNCONN   0        0                0.0.0.0:5355          0.0.0.0:*       users:((\"systemd-resolve\",pid=18600,fd=11))                                    \nudp     UNCONN   0        0              127.0.0.1:323           0.0.0.0:*       users:((\"chronyd\",pid=653,fd=5))                                               \nudp     UNCONN   0        0                0.0.0.0:4500          0.0.0.0:*       users:((\"charon\",pid=8802,fd=13))                                              \nudp     UNCONN   0        0                0.0.0.0:500           0.0.0.0:*       users:((\"charon\",pid=8802,fd=12))                                              \nudp     UNCONN   0        0                   [::]:5355             [::]:*       users:((\"systemd-resolve\",pid=18600,fd=13))                                    \nudp     UNCONN   0        0                  [::1]:323              [::]:*       users:((\"chronyd\",pid=653,fd=6))                                               \nudp     UNCONN   0        0                      *:4500                *:*       users:((\"charon\",pid=8802,fd=11))                                              \nudp     UNCONN   0        0                      *:500                 *:*       users:((\"charon\",pid=8802,fd=10))                                              \ntcp     LISTEN   0        128              0.0.0.0:2376          0.0.0.0:*       users:((\"docker-proxy\",pid=32110,fd=4))                                        \ntcp     LISTEN   0        128            127.0.0.1:9800          0.0.0.0:*       users:((\"php-fpm8.0\",pid=597,fd=7))                                            \ntcp     LISTEN   0        128              0.0.0.0:9001          0.0.0.0:*       users:((\"docker-proxy\",pid=30128,fd=4))                                        \ntcp     LISTEN   0        128              0.0.0.0:5355          0.0.0.0:*       users:((\"systemd-resolve\",pid=18600,fd=12))                                    \ntcp     LISTEN   0        128            127.0.0.1:6379          0.0.0.0:*       users:((\"redis-server\",pid=686,fd=6))                                          \ntcp     LISTEN   0        128              0.0.0.0:9100          0.0.0.0:*       users:((\"docker-proxy\",pid=4127,fd=4))                                         \ntcp     LISTEN   0        128            127.0.0.1:9740          0.0.0.0:*       users:((\"php-fpm7.4\",pid=600,fd=7))                                            \ntcp     LISTEN   0        128            127.0.0.1:9710          0.0.0.0:*       users:((\"php-fpm7.1\",pid=625,fd=7))                                            \ntcp     LISTEN   0        128              0.0.0.0:80            0.0.0.0:*       users:((\"nginx\",pid=16741,fd=12),(\"nginx\",pid=16740,fd=12),(\"nginx\",pid=768,fd=12))\ntcp     LISTEN   0        128            127.0.0.1:8787          0.0.0.0:*       users:((\"clp-php-fpm\",pid=604,fd=7))                                           \ntcp     LISTEN   0        128            127.0.0.1:6388          0.0.0.0:*       users:((\"redis-server\",pid=661,fd=6))                                          \ntcp     LISTEN   0        128              0.0.0.0:21            0.0.0.0:*       users:((\"proftpd\",pid=16774,fd=0))                                             \ntcp     LISTEN   0        128        127.0.0.53%lo:53            0.0.0.0:*       users:((\"systemd-resolve\",pid=18600,fd=18))                                    \ntcp     LISTEN   0        128              0.0.0.0:22            0.0.0.0:*       users:((\"sshd\",pid=718,fd=3))                                                  \ntcp     LISTEN   0        128            127.0.0.1:5432          0.0.0.0:*       users:((\"postgres\",pid=799,fd=3))                                              \ntcp     LISTEN   0        128            127.0.0.1:9720          0.0.0.0:*       users:((\"php-fpm7.2\",pid=670,fd=7))                                            \ntcp     LISTEN   0        100              0.0.0.0:25            0.0.0.0:*       users:((\"master\",pid=1007,fd=13))                                              \ntcp     LISTEN   0        128              0.0.0.0:443           0.0.0.0:*       users:((\"nginx\",pid=16741,fd=14),(\"nginx\",pid=16740,fd=14),(\"nginx\",pid=768,fd=14))\ntcp     LISTEN   0        128              0.0.0.0:8443          0.0.0.0:*       users:((\"clp-nginx\",pid=737,fd=6),(\"clp-nginx\",pid=736,fd=6),(\"clp-nginx\",pid=734,fd=6))\ntcp     LISTEN   0        128              0.0.0.0:8000          0.0.0.0:*       users:((\"docker-proxy\",pid=30525,fd=4))                                        \ntcp     LISTEN   0        128            127.0.0.1:9730          0.0.0.0:*       users:((\"php-fpm7.3\",pid=603,fd=7))                                            \ntcp     LISTEN   0        128                 [::]:2376             [::]:*       users:((\"docker-proxy\",pid=32117,fd=4))                                        \ntcp     LISTEN   0        128                 [::]:9001             [::]:*       users:((\"docker-proxy\",pid=30134,fd=4))                                        \ntcp     LISTEN   0        128                    *:3306                *:*       users:((\"mysqld\",pid=809,fd=25))                                               \ntcp     LISTEN   0        128                 [::]:5355             [::]:*       users:((\"systemd-resolve\",pid=18600,fd=14))                                    \ntcp     LISTEN   0        128                [::1]:6379             [::]:*       users:((\"redis-server\",pid=686,fd=7))                                          \ntcp     LISTEN   0        128                 [::]:9100             [::]:*       users:((\"docker-proxy\",pid=4135,fd=4))                                         \ntcp     LISTEN   0        128                 [::]:80               [::]:*       users:((\"nginx\",pid=16741,fd=13),(\"nginx\",pid=16740,fd=13),(\"nginx\",pid=768,fd=13))\ntcp     LISTEN   0        128                [::1]:6388             [::]:*       users:((\"redis-server\",pid=661,fd=7))                                          \ntcp     LISTEN   0        128                    *:8181                *:*       users:((\"clp-agent\",pid=26058,fd=5))                                           \ntcp     LISTEN   0        128                 [::]:22               [::]:*       users:((\"sshd\",pid=718,fd=4))                                                  \ntcp     LISTEN   0        100                 [::]:25               [::]:*       users:((\"master\",pid=1007,fd=14))                                              \ntcp     LISTEN   0        128                 [::]:443              [::]:*       users:((\"nginx\",pid=16741,fd=15),(\"nginx\",pid=16740,fd=15),(\"nginx\",pid=768,fd=15))\ntcp     LISTEN   0        128                 [::]:8443             [::]:*       users:((\"clp-nginx\",pid=737,fd=7),(\"clp-nginx\",pid=736,fd=7),(\"clp-nginx\",pid=734,fd=7))\ntcp     LISTEN   0        128                 [::]:8000             [::]:*       users:((\"docker-proxy\",pid=30532,fd=4))                                        \n",
+    "stderr": ""
+  },
+  "nginx_test": {
+    "code": 0,
+    "stderr": "nginx: [warn] \"ssl_stapling\" ignored, no OCSP responder URL in the certificate \"/etc/nginx/ssl-certificates/astaroar.ripplewerkz.co/24163c759e549d864678b1a2714a5663f89c11e4.crt\"\nnginx: [warn] \"ssl_stapling\" ignored, no OCSP responder URL in the certificate \"/etc/nginx/ssl-certificates/astaroardev.ripplewerkz.co/5c037e552af3a0fa05a25847c9a3847f1473987d.crt\"\nnginx: [warn] \"ssl_stapling\" ignored, no OCSP responder URL in the certificate \"/etc/nginx/ssl-certificates/eatme.ripplewerkz.co/4e278664889610762b4405490a28a0685b55219a.crt\"\nnginx: [warn] \"ssl_stapling\" ignored, no OCSP responder URL in the certificate \"/etc/nginx/ssl-certificates/sentry.wearesection.com/0a4fa2a6669ef070ad9c5c269f2f36a09cd3a896.crt\"\nnginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration fi",
+    "error": null
+  },
+  "nginx_configs": [
+    {
+      "file": "/etc/nginx/nginx.conf",
+      "directives": [
+        "access_log off;",
+        "access_log /var/log/nginx/access.log;",
+        "error_log /var/log/nginx/error.log;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/astaroar.ripplewerkz.co.conf",
+      "directives": [
+        "listen 80;",
+        "listen [::]:80;",
+        "listen 443 ssl http2;",
+        "listen [::]:443 ssl http2;",
+        "ssl_certificate /etc/nginx/ssl-certificates/astaroar.ripplewerkz.co/24163c759e549d864678b1a2714a5663f89c11e4.crt;",
+        "server_name astaroar.ripplewerkz.co;",
+        "root /home/cloudpanel/htdocs/astaroar.ripplewerkz.co/public;",
+        "access_log /home/cloudpanel/logs/astaroar.ripplewerkz.co/nginx/access.log;",
+        "error_log /home/cloudpanel/logs/astaroar.ripplewerkz.co/nginx/error.log;",
+        "fastcgi_pass 127.0.0.1:9740;",
+        "access_log off;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/astaroardev.ripplewerkz.co.conf",
+      "directives": [
+        "listen 80;",
+        "listen [::]:80;",
+        "listen 443 ssl http2;",
+        "listen [::]:443 ssl http2;",
+        "ssl_certificate /etc/nginx/ssl-certificates/astaroardev.ripplewerkz.co/5c037e552af3a0fa05a25847c9a3847f1473987d.crt;",
+        "server_name astaroardev.ripplewerkz.co;",
+        "root /home/cloudpanel/htdocs/astaroardev.ripplewerkz.co/public;",
+        "access_log /home/cloudpanel/logs/astaroardev.ripplewerkz.co/nginx/access.log;",
+        "error_log /home/cloudpanel/logs/astaroardev.ripplewerkz.co/nginx/error.log;",
+        "fastcgi_pass 127.0.0.1:9800;",
+        "access_log off;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/eatme.ripplewerkz.co.conf",
+      "directives": [
+        "listen 80;",
+        "listen [::]:80;",
+        "listen 443 ssl http2;",
+        "listen [::]:443 ssl http2;",
+        "ssl_certificate /etc/nginx/ssl-certificates/eatme.ripplewerkz.co/4e278664889610762b4405490a28a0685b55219a.crt;",
+        "server_name eatme.ripplewerkz.co;",
+        "root /home/cloudpanel/htdocs/eatme.ripplewerkz.co;",
+        "access_log /home/cloudpanel/logs/eatme.ripplewerkz.co/nginx/access.log;",
+        "error_log /home/cloudpanel/logs/eatme.ripplewerkz.co/nginx/error.log;",
+        "fastcgi_pass 127.0.0.1:9800;",
+        "access_log off;"
+      ]
+    },
+    {
+      "file": "/etc/nginx/sites-enabled/sentry.wearesection.com.conf",
+      "directives": [
+        "listen 80;",
+        "listen [::]:80;",
+        "listen 443 ssl http2;",
+        "listen [::]:443 ssl http2;",
+        "ssl_certificate /etc/nginx/ssl-certificates/sentry.wearesection.com/0a4fa2a6669ef070ad9c5c269f2f36a09cd3a896.crt;",
+        "server_name sentry.wearesection.com;",
+        "root /home/cloudpanel/htdocs/sentry.wearesection.com;",
+        "access_log /home/cloudpanel/logs/sentry.wearesection.com/nginx/access.log;",
+        "error_log /home/cloudpanel/logs/sentry.wearesection.com/nginx/error.log;",
+        "proxy_pass http://127.0.0.1:8000/;"
+      ]
+    }
+  ],
+  "document_roots": [
+    {
+      "config": "/etc/nginx/sites-enabled/astaroar.ripplewerkz.co.conf",
+      "path": "/home/cloudpanel/htdocs/astaroar.ripplewerkz.co/public",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "config": "/etc/nginx/sites-enabled/astaroardev.ripplewerkz.co.conf",
+      "path": "/home/cloudpanel/htdocs/astaroardev.ripplewerkz.co/public",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "config": "/etc/nginx/sites-enabled/eatme.ripplewerkz.co.conf",
+      "path": "/home/cloudpanel/htdocs/eatme.ripplewerkz.co",
+      "exists": true,
+      "is_directory": true
+    },
+    {
+      "config": "/etc/nginx/sites-enabled/sentry.wearesection.com.conf",
+      "path": "/home/cloudpanel/htdocs/sentry.wearesection.com",
+      "exists": true,
+      "is_directory": true
+    }
+  ],
+  "ssh_stderr": "",
+  "ip": "128.199.104.112"
+}

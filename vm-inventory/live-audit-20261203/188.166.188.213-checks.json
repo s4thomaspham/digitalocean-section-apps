@@ -1,0 +1,61 @@
+{
+  "memory": {
+    "stdout": "              total        used        free      shared  buff/cache   available\nMem:           7976        1903         262         122        5810        5395\nSwap:          8191        1161        7030\n",
+    "stderr": "",
+    "code": 0
+  },
+  "metadata_public_ipv4": {
+    "stdout": "188.166.188.213",
+    "stderr": "",
+    "code": 0
+  },
+  "hostname": "ocbc-only",
+  "collected_utc": "2026-12-03T10:29:48.985473Z",
+  "local_https_head_checks": {
+    "auth.wearesection.com": {
+      "stdout": "status=502 remote_ip=127.0.0.1 time_seconds=0.155",
+      "stderr": "",
+      "code": 0
+    },
+    "git.ext1.wearesection.com": {
+      "stdout": "status=403 remote_ip=127.0.0.1 time_seconds=0.099",
+      "stderr": "",
+      "code": 0
+    },
+    "promo-sg.cms.wearesection.com": {
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.304",
+      "stderr": "",
+      "code": 0
+    },
+    "ocbc.ext1.wearesection.com": {
+      "stdout": "status=401 remote_ip=127.0.0.1 time_seconds=0.092",
+      "stderr": "",
+      "code": 0
+    },
+    "workspace.cms.wearesection.com": {
+      "stdout": "status=302 remote_ip=127.0.0.1 time_seconds=0.199",
+      "stderr": "",
+      "code": 0
+    },
+    "preview.wearesection.com": {
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.092",
+      "stderr": "",
+      "code": 0
+    },
+    "tracker.cms.wearesection.com": {
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.170",
+      "stderr": "",
+      "code": 0
+    }
+  },
+  "metadata_floating_ipv4": {
+    "stdout": "167.172.4.153",
+    "stderr": "",
+    "code": 0
+  },
+  "ipv4_addresses": {
+    "stdout": "1: lo    inet 127.0.0.1/8 scope host lo\\       valid_lft forever preferred_lft forever\n2: eth0    inet 188.166.188.213/20 brd 188.166.191.255 scope global eth0\\       valid_lft forever preferred_lft forever\n2: eth0    inet 10.15.0.15/16 brd 10.15.255.255 scope global eth0:1\\       valid_lft forever preferred_lft forever\n4: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\\       valid_lft forever preferred_lft forever\n5134: br-e7cd99ff3f5d    inet 172.22.0.1/16 brd 172.22.255.255 scope global br-e7cd99ff3f5d\\       valid_lft forever preferred_lft forever\n68: br-c3ed8c974acb    inet 172.20.0.1/16 brd 172.20.255.255 scope global br-c3ed8c974acb\\       valid_lft forever preferred_lft forever\n19563: br-97fc67edd610    inet 192.168.144.1/20 brd 192.168.159.255 scope global br-97fc67edd610\\       valid_lft forever preferred_lft forever\n142: br-13eaa0145f77    inet 172.25.0.1/16 brd 172.25.255.255 scope global br-13eaa0145f77\\       valid_lft forever preferred_lft forever\n",
+    "stderr": "",
+    "code": 0
+  }
+}

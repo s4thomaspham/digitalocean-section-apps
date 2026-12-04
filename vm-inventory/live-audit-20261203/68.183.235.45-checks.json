@@ -1,0 +1,51 @@
+{
+  "collected_utc": "2026-12-03T10:29:34.982048Z",
+  "hostname": "runners",
+  "ipv4_addresses": {
+    "code": 0,
+    "stdout": "1: lo    inet 127.0.0.1/8 scope host lo\\       valid_lft forever preferred_lft forever\n2: eth0    inet 68.183.235.45/20 brd 68.183.239.255 scope global eth0\\       valid_lft forever preferred_lft forever\n2: eth0    inet 10.15.0.5/16 brd 10.15.255.255 scope global eth0\\       valid_lft forever preferred_lft forever\n3: eth1    inet 10.130.213.78/16 brd 10.130.255.255 scope global eth1\\       valid_lft forever preferred_lft forever\n5: br-fe7d5e3efede    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-fe7d5e3efede\\       valid_lft forever preferred_lft forever\n6: br-28da0f90fd08    inet 172.21.0.1/16 brd 172.21.255.255 scope global br-28da0f90fd08\\       valid_lft forever preferred_lft forever\n7: br-2c08408ca663    inet 172.23.0.1/16 brd 172.23.255.255 scope global br-2c08408ca663\\       valid_lft forever preferred_lft forever\n8: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\\       valid_lft forever preferred_lft forever\n9: br-7d99ad2cfccd    inet 172.20.0.1/16 brd 172.20.255.255 scope global br-7d99ad2cfccd\\       valid_lft forever preferred_lft forever\n38181: br-b9fd82360ffd    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-b9fd82360ffd\\       valid_lft forever preferred_lft forever\n2859: br-90d86cac48ef    inet 172.25.0.1/16 brd 172.25.255.255 scope global br-90d86cac48ef\\       valid_lft forever preferred_lft forever\n91: br-2ad08667dd95    inet 172.24.0.1/16 brd 172.24.255.255 scope global br-2ad08667dd95\\       valid_lft forever preferred_lft forever\n",
+    "stderr": ""
+  },
+  "memory": {
+    "code": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:            3911        1565         237         149        2108        1825\nSwap:          10239        1875        8364\n",
+    "stderr": ""
+  },
+  "metadata_public_ipv4": {
+    "code": 0,
+    "stdout": "68.183.235.45",
+    "stderr": ""
+  },
+  "metadata_floating_ipv4": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "local_https_head_checks": {
+    "agents.cms.wearesection.com": {
+      "code": 0,
+      "stdout": "status=401 remote_ip=127.0.0.1 time_seconds=0.023165",
+      "stderr": ""
+    },
+    "agents-2.cms.wearesection.com": {
+      "code": 0,
+      "stdout": "status=401 remote_ip=127.0.0.1 time_seconds=0.015552",
+      "stderr": ""
+    },
+    "uptime.cms.wearesection.com": {
+      "code": 0,
+      "stdout": "status=401 remote_ip=127.0.0.1 time_seconds=0.018579",
+      "stderr": ""
+    },
+    "mongodb.cms2.wearesection.com": {
+      "code": 0,
+      "stdout": "status=502 remote_ip=127.0.0.1 time_seconds=0.018650",
+      "stderr": ""
+    }
+  },
+  "docker_ping": {
+    "code": 0,
+    "stdout": "OK",
+    "stderr": ""
+  }
+}

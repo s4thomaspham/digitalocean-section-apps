@@ -1,0 +1,61 @@
+{
+  "collected_utc": "2026-12-03T10:29:34.476211Z",
+  "hostname": "internal-tools-v1",
+  "ipv4_addresses": {
+    "code": 0,
+    "stdout": "1: lo    inet 127.0.0.1/8 scope host lo\\       valid_lft forever preferred_lft forever\n2: eth0    inet 157.230.248.41/20 brd 157.230.255.255 scope global eth0\\       valid_lft forever preferred_lft forever\n2: eth0    inet 10.15.0.9/16 brd 10.15.255.255 scope global eth0\\       valid_lft forever preferred_lft forever\n3: eth1    inet 10.130.87.220/16 brd 10.130.255.255 scope global eth1\\       valid_lft forever preferred_lft forever\n6: br-2c2e4ba477d7    inet 192.168.16.1/20 brd 192.168.31.255 scope global br-2c2e4ba477d7\\       valid_lft forever preferred_lft forever\n7: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\\       valid_lft forever preferred_lft forever\n8: br-c5afbd60455f    inet 172.25.0.1/16 brd 172.25.255.255 scope global br-c5afbd60455f\\       valid_lft forever preferred_lft forever\n9: br-c60093e72ec4    inet 172.26.0.1/16 brd 172.26.255.255 scope global br-c60093e72ec4\\       valid_lft forever preferred_lft forever\n10: br-c90701da7296    inet 172.24.0.1/16 brd 172.24.255.255 scope global br-c90701da7296\\       valid_lft forever preferred_lft forever\n11: br-321addbf6623    inet 172.20.0.1/16 brd 172.20.255.255 scope global br-321addbf6623\\       valid_lft forever preferred_lft forever\n13: br-7fe6dfcca44d    inet 172.21.0.1/16 brd 172.21.255.255 scope global br-7fe6dfcca44d\\       valid_lft forever preferred_lft forever\n946223: br-08776b529357    inet 172.22.0.1/16 brd 172.22.255.255 scope global br-08776b529357\\       valid_lft forever preferred_lft forever\n945231: br-5b92c773f5f5    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-5b92c773f5f5\\       valid_lft forever preferred_lft forever\n947361: br-191f37a009db    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-191f37a009db\\       valid_lft forever preferred_lft forever\n",
+    "stderr": ""
+  },
+  "memory": {
+    "code": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:            7937        4663         338         284        2934        2621\nSwap:          12287        6132        6155\n",
+    "stderr": ""
+  },
+  "metadata_public_ipv4": {
+    "code": 0,
+    "stdout": "157.230.248.41",
+    "stderr": ""
+  },
+  "metadata_floating_ipv4": {
+    "code": 0,
+    "stdout": "163.47.8.146",
+    "stderr": ""
+  },
+  "local_https_head_checks": {
+    "order.wearesection.com": {
+      "code": 0,
+      "stdout": "status=302 remote_ip=127.0.0.1 time_seconds=0.076016",
+      "stderr": ""
+    },
+    "auth.wearesection.com": {
+      "code": 0,
+      "stdout": "status=302 remote_ip=127.0.0.1 time_seconds=0.105226",
+      "stderr": ""
+    },
+    "auth.ripplewerkz.co": {
+      "code": 0,
+      "stdout": "status=302 remote_ip=127.0.0.1 time_seconds=0.118930",
+      "stderr": ""
+    },
+    "inventory.wearesection.com": {
+      "code": 0,
+      "stdout": "status=302 remote_ip=127.0.0.1 time_seconds=0.172640",
+      "stderr": ""
+    },
+    "my.wiki.wearesection.com": {
+      "code": 0,
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.050611",
+      "stderr": ""
+    },
+    "hotdesk.wearesection.com": {
+      "code": 0,
+      "stdout": "status=404 remote_ip=127.0.0.1 time_seconds=0.022123",
+      "stderr": ""
+    },
+    "cfssff.com": {
+      "code": 0,
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.017143",
+      "stderr": ""
+    }
+  }
+}

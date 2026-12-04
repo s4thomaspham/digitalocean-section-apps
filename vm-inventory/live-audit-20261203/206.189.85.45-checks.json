@@ -1,0 +1,31 @@
+{
+  "collected_utc": "2026-12-03T10:29:35.009082Z",
+  "hostname": "vpn-ubuntu2204-1vcpu-1gb-sgp1-01",
+  "ipv4_addresses": {
+    "code": 0,
+    "stdout": "1: lo    inet 127.0.0.1/8 scope host lo\\       valid_lft forever preferred_lft forever\n2: eth0    inet 206.189.85.45/20 brd 206.189.95.255 scope global eth0\\       valid_lft forever preferred_lft forever\n2: eth0    inet 10.15.0.5/16 brd 10.15.255.255 scope global eth0\\       valid_lft forever preferred_lft forever\n3: eth1    inet 10.130.87.218/16 brd 10.130.255.255 scope global eth1\\       valid_lft forever preferred_lft forever\n4: br-69481e6f1f9d    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-69481e6f1f9d\\       valid_lft forever preferred_lft forever\n5: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\\       valid_lft forever preferred_lft forever\n6: br-a7fa8408808a    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-a7fa8408808a\\       valid_lft forever preferred_lft forever\n7: br-290ed7a8e224    inet 172.25.0.1/16 brd 172.25.255.255 scope global br-290ed7a8e224\\       valid_lft forever preferred_lft forever\n",
+    "stderr": ""
+  },
+  "memory": {
+    "code": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:             957         290         102          33         563         477\nSwap:           4095          91        4004\n",
+    "stderr": ""
+  },
+  "metadata_public_ipv4": {
+    "code": 0,
+    "stdout": "206.189.85.45",
+    "stderr": ""
+  },
+  "metadata_floating_ipv4": {
+    "code": 0,
+    "stdout": "146.190.5.36",
+    "stderr": ""
+  },
+  "local_https_head_checks": {
+    "vpn.wearesection.com": {
+      "code": 0,
+      "stdout": "status=200 remote_ip=127.0.0.1 time_seconds=0.015270",
+      "stderr": ""
+    }
+  }
+}

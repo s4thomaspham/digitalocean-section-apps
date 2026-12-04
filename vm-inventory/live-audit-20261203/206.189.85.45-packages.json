@@ -1,0 +1,21 @@
+{
+  "collected_utc": "2026-12-03T10:34:13.408100+00:00",
+  "installed_packages": [
+    {
+      "package": "nginx",
+      "version": "1.18.0-6ubuntu14.24",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-common",
+      "version": "1.18.0-6ubuntu14.24",
+      "status": "installed"
+    },
+    {
+      "package": "nginx-core",
+      "version": "1.18.0-6ubuntu14.24",
+      "status": "installed"
+    }
+  ],
+  "stderr": "dpkg-query: no packages found matching cloudpanel*\ndpkg-query: no packages found matching php*-fpm\ndpkg-query: no packages found matching mysql-server*\ndpkg-query: no packages found matching redis-server*\n"
+}
